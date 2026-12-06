@@ -1,0 +1,202 @@
+{
+  "run_id": "20261122_201727_focus4x50_real",
+  "run_kind": "formal_50_real_video",
+  "created": "2026-11-22T20:17:27.039233+08:00",
+  "deadline": "2026-11-29T20:17:27.039233+08:00",
+  "focus_tasks": [
+    "stack_blocks_two",
+    "place_bread_skillet",
+    "pick_diverse_bottles",
+    "lift_pot"
+  ],
+  "tasks": [
+    "stack_blocks_two_s0",
+    "place_bread_skillet_s0",
+    "pick_diverse_bottles_s0",
+    "lift_pot_s0",
+    "stack_blocks_two_s1",
+    "place_bread_skillet_s1",
+    "pick_diverse_bottles_s1",
+    "lift_pot_s1",
+    "stack_blocks_two_s2",
+    "place_bread_skillet_s2",
+    "pick_diverse_bottles_s2",
+    "lift_pot_s2",
+    "stack_blocks_two_s3",
+    "place_bread_skillet_s3",
+    "pick_diverse_bottles_s3",
+    "lift_pot_s3",
+    "stack_blocks_two_s4",
+    "place_bread_skillet_s4",
+    "pick_diverse_bottles_s4",
+    "lift_pot_s4"
+  ],
+  "jobs": {
+    "stack_blocks_two_s0": {
+      "task": "stack_blocks_two",
+      "seed": 0,
+      "episodes": 10
+    },
+    "place_bread_skillet_s0": {
+      "task": "place_bread_skillet",
+      "seed": 0,
+      "episodes": 10
+    },
+    "pick_diverse_bottles_s0": {
+      "task": "pick_diverse_bottles",
+      "seed": 0,
+      "episodes": 10
+    },
+    "lift_pot_s0": {
+      "task": "lift_pot",
+      "seed": 0,
+      "episodes": 10
+    },
+    "stack_blocks_two_s1": {
+      "task": "stack_blocks_two",
+      "seed": 1,
+      "episodes": 10
+    },
+    "place_bread_skillet_s1": {
+      "task": "place_bread_skillet",
+      "seed": 1,
+      "episodes": 10
+    },
+    "pick_diverse_bottles_s1": {
+      "task": "pick_diverse_bottles",
+      "seed": 1,
+      "episodes": 10
+    },
+    "lift_pot_s1": {
+      "task": "lift_pot",
+      "seed": 1,
+      "episodes": 10
+    },
+    "stack_blocks_two_s2": {
+      "task": "stack_blocks_two",
+      "seed": 2,
+      "episodes": 10
+    },
+    "place_bread_skillet_s2": {
+      "task": "place_bread_skillet",
+      "seed": 2,
+      "episodes": 10
+    },
+    "pick_diverse_bottles_s2": {
+      "task": "pick_diverse_bottles",
+      "seed": 2,
+      "episodes": 10
+    },
+    "lift_pot_s2": {
+      "task": "lift_pot",
+      "seed": 2,
+      "episodes": 10
+    },
+    "stack_blocks_two_s3": {
+      "task": "stack_blocks_two",
+      "seed": 3,
+      "episodes": 10
+    },
+    "place_bread_skillet_s3": {
+      "task": "place_bread_skillet",
+      "seed": 3,
+      "episodes": 10
+    },
+    "pick_diverse_bottles_s3": {
+      "task": "pick_diverse_bottles",
+      "seed": 3,
+      "episodes": 10
+    },
+    "lift_pot_s3": {
+      "task": "lift_pot",
+      "seed": 3,
+      "episodes": 10
+    },
+    "stack_blocks_two_s4": {
+      "task": "stack_blocks_two",
+      "seed": 4,
+      "episodes": 10
+    },
+    "place_bread_skillet_s4": {
+      "task": "place_bread_skillet",
+      "seed": 4,
+      "episodes": 10
+    },
+    "pick_diverse_bottles_s4": {
+      "task": "pick_diverse_bottles",
+      "seed": 4,
+      "episodes": 10
+    },
+    "lift_pot_s4": {
+      "task": "lift_pot",
+      "seed": 4,
+      "episodes": 10
+    }
+  },
+  "episodes_per_task": 50,
+  "gpu_candidates": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+  ],
+  "max_concurrent_gpus": 1,
+  "cpu_cores": [
+    14,
+    18,
+    22,
+    23
+  ],
+  "idle_stability_seconds": 30,
+  "idle_poll_seconds": 15,
+  "per_task_timeout_seconds": 14400,
+  "max_active_gpu_hours": 96,
+  "minimum_disk_free_gib": 50,
+  "max_attempts_per_task": 3,
+  "policy": {
+    "mode": "wam",
+    "dtype": "bf16",
+    "text_encoder_offload": true,
+    "num_inference_steps": 20,
+    "code_tokens": 128,
+    "action_horizon": 32,
+    "replan_steps": 24,
+    "instruction_type": "seen"
+  },
+  "policy_files_sha256": {
+    "activate.sh": "406fd0b901609f43f718c1e539af639e71c3275f3266fe01116ea379d7f5571b",
+    "run_multitask.py": "7073dd6b730c682d5f8ce274f42b57372f9262b54374ad8099d5160aeed10dbd",
+    "nvml_guard.py": "dd939a18e17e38ab28c319c5b0588dc75520967ecbec66d28f3e56a22121e414",
+    "nvml_sampler.py": "ed817a4215133312a79e921b352f482c4d14add903d1f70a534e8ac8877b0e04",
+    "repo/src/agenticwam/utils/wam_measure.py": "de01efcb548e70ba900a9b536381b6f6be687b6ba33951020caf12af6c7e73dd",
+    "repo/robotwin/deploy/deploy_policy.py": "6b3e2b6c9cef30fb75b1d791031b26d7a1751983eb938360d08ee1e51871fa9d",
+    "repo/robotwin/eval/run_task.py": "a213d851bb99d5baf839e7bebb7ed5b953abb3da2b742439e69dec92d6e35971",
+    "repo/robotwin/eval/robotwin_entry.py": "fc4e2a941f6b0d62bf2ef1df2a442cac2c1c2937cd6411c1af050ec0eaf0ee78",
+    "repo/robotwin/hybrid_eval/launch.py": "cbaa6cd847d34dd4ddec0666f9abde2a338644377e42e44de0c411cdc09cf0ef",
+    "repo/configs/robotwin/eval/wam.yaml": "a01563503be9a93c7569761cbeb1c4f8e5452edbc3bd140f49bfafe33519a207",
+    "repo/configs/robotwin/benchmark.yaml": "5b5bbf63aa5b31149833aa26c6cb2c4e735b3b88044f3151b0ebbd373cbe6171",
+    "repo/configs/paths/disk2.yaml": "3da1087857823ac75cc31b6f1cd3170b090a57a363b4d0df308a4e7af9ac5956",
+    "repo/configs/robotwin/site.yaml": "a88a0871ce95d005f72d503c944a295e23212c58d01364ad83c3461176233703",
+    "RoboTwin/task_config/demo_clean.yml": "8ee5d0d07daecf7599b8d89b44776b700c7c60da24cd6317e176e6798d8cb11e",
+    "RoboTwin/task_config/_eval_step_limit.yml": "41c62bd26184977bae45aee555edd0cc21de5cddf560c2595921fc23a1e3b551",
+    "focus_launch.py": "77f556acf10eb88d1cf468c501025616adf4c427089a0229e17b50693738dd3a",
+    "focus_run_task.py": "a1bdf7fa7f76e8bf8dbb178f1e0fbf7bd7e4917fa983c939a93c0dac33f6a704",
+    "focus_entry.py": "53b389adfa49986e359270db08123d373258f3abf81f0bd2b7b467ceac17b87a",
+    "focus_trace.py": "1d95bf273a27b7f4e2a63acb253b8c8f7575e9017b9a7c09ed66002e5fd1ab18",
+    "run_focus50.py": "a7db76816599d2e2258022963588ff9ee9bdf9733cc27350a65eceed565582a7",
+    "focus_postprocess.py": "8de02c4cd3d286b6fa7ee0e87509f30e0926b1b2355580dc8847ca21e1297d35",
+    "RoboTwin/script/eval_policy.py": "4d646dc5233cc07fdb0f7df9a1ae62dd41b8e7f7240dc613e52447594534c37e",
+    "RoboTwin/script/eval_result.py": "b4f1319aa85f0b5ee055b9b8e4726739cdd97a5162c95530bb593cd8c04c6668",
+    "RoboTwin/envs/_base_task.py": "448f7152b65cb9102217cf5463aa821d72810ca56f63d5a797ec7bd43e23e101",
+    "RoboTwin/envs/stack_blocks_two.py": "4e92a679cb5be4ef87a1b842432c930560a2c9b539a4cbcee0161e2b2112f526",
+    "RoboTwin/envs/place_bread_skillet.py": "b1fa08d7f23d8bcd933ea7d64904fea17f67dbe58101c66e42c6addbfdbbcd73",
+    "RoboTwin/envs/pick_diverse_bottles.py": "95ebb80fa96eafd0b7ff5518251c2a7aa42f22ef9b7cfdda4e80eac511f06151",
+    "RoboTwin/envs/lift_pot.py": "347e06f3f9f82b1bc35882671bbbdea50b6e3c77fff0f7fb4449b024875402eb"
+  },
+  "previous_run": "20261119_104216_clean50x10",
+  "scene_protocol": "demo_clean",
+  "instruction_type": "seen"
+}

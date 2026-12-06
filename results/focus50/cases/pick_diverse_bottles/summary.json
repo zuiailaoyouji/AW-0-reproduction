@@ -1,0 +1,687 @@
+{
+  "task": "pick_diverse_bottles",
+  "episode": 2,
+  "scene_seed": 100007,
+  "instruction": "Grab the bottle with green and white labels and pick up the bottle holding liquid.",
+  "video_source": "actual_simulator_head_camera",
+  "video_fps": 10,
+  "video_frame_semantics": "one frame per control action plus final state",
+  "real_video": "episode.mp4",
+  "initial_model_ids": {
+    "bottle1_id": 11,
+    "bottle2_id": 8
+  },
+  "instruction_sha256": "91563949bc579aecf311c843348487813911f19d2754e9ab4d8dfd6403c8cd3f",
+  "initial": {
+    "values": {
+      "table_z_bias": 0.0,
+      "left_tcp_xyz": [
+        -0.30032364480543305,
+        -0.19382874783101356,
+        0.9420050563965047
+      ],
+      "right_tcp_xyz": [
+        0.305233067134409,
+        -0.19280676809581865,
+        0.9410048392948022
+      ],
+      "left_gripper_open": true,
+      "right_gripper_open": true,
+      "left_gripper_value": 1.0,
+      "right_gripper_value": 1.0,
+      "bottle1_xyz": [
+        -0.20050491392612457,
+        0.18688738346099854,
+        0.7413129806518555
+      ],
+      "bottle1_quaternion_wxyz": [
+        0.6904988884925842,
+        0.696669340133667,
+        -0.11597763001918793,
+        -0.15624529123306274
+      ],
+      "bottle2_xyz": [
+        0.12771491706371307,
+        0.1455070823431015,
+        0.7397810220718384
+      ],
+      "bottle2_quaternion_wxyz": [
+        0.6904669404029846,
+        0.6724986433982849,
+        0.19993707537651062,
+        0.17614305019378662
+      ],
+      "bottle1_functional_xyz": [
+        -0.19358427019671381,
+        0.18439375726888763,
+        0.8688393770852532
+      ],
+      "bottle1_target_xyz": [
+        -0.06,
+        -0.105,
+        1
+      ],
+      "bottle2_functional_xyz": [
+        0.13007427527297788,
+        0.1485801109459153,
+        0.8316000641052619
+      ],
+      "bottle2_target_xyz": [
+        0.06,
+        -0.105,
+        1
+      ]
+    },
+    "conditions": {
+      "bottle1_height": false,
+      "bottle1_target_x": false,
+      "bottle1_target_y": false,
+      "bottle2_height": false,
+      "bottle2_target_x": true,
+      "bottle2_target_y": false
+    },
+    "failed_conditions": [
+      "bottle1_height",
+      "bottle1_target_x",
+      "bottle1_target_y",
+      "bottle2_height",
+      "bottle2_target_y"
+    ],
+    "all_conditions_met": false,
+    "measurements": {
+      "bottle1_target_xy_error": [
+        0.13358427019671382,
+        0.2893937572688876
+      ],
+      "bottle2_target_xy_error": [
+        0.07007427527297788,
+        0.2535801109459153
+      ]
+    },
+    "contacts": [
+      {
+        "bodies": [
+          "lr_link2",
+          "lr_base_link"
+        ],
+        "impulse_norm_sum": 0.0
+      },
+      {
+        "bodies": [
+          "lr_link4",
+          "lr_link2"
+        ],
+        "impulse_norm_sum": 0.0
+      },
+      {
+        "bodies": [
+          "lr_link5",
+          "lr_link2"
+        ],
+        "impulse_norm_sum": 0.0
+      },
+      {
+        "bodies": [
+          "lr_link5",
+          "lr_link3"
+        ],
+        "impulse_norm_sum": 0.0
+      },
+      {
+        "bodies": [
+          "lr_link6",
+          "lr_link4"
+        ],
+        "impulse_norm_sum": 0.0
+      },
+      {
+        "bodies": [
+          "fr_wheel_link",
+          "ground"
+        ],
+        "impulse_norm_sum": 0.0
+      },
+      {
+        "bodies": [
+          "fl_link6",
+          "fl_link4"
+        ],
+        "impulse_norm_sum": 0.0
+      },
+      {
+        "bodies": [
+          "fl_link5",
+          "fl_link2"
+        ],
+        "impulse_norm_sum": 0.0
+      },
+      {
+        "bodies": [
+          "fl_link5",
+          "fl_link3"
+        ],
+        "impulse_norm_sum": 0.0
+      },
+      {
+        "bodies": [
+          "rr_link2",
+          "rr_base_link"
+        ],
+        "impulse_norm_sum": 0.0
+      },
+      {
+        "bodies": [
+          "rr_link4",
+          "rr_link2"
+        ],
+        "impulse_norm_sum": 0.0
+      },
+      {
+        "bodies": [
+          "rr_link5",
+          "rr_link2"
+        ],
+        "impulse_norm_sum": 0.0
+      },
+      {
+        "bodies": [
+          "rr_link5",
+          "rr_link3"
+        ],
+        "impulse_norm_sum": 0.0
+      },
+      {
+        "bodies": [
+          "rr_link6",
+          "rr_link4"
+        ],
+        "impulse_norm_sum": 0.0
+      },
+      {
+        "bodies": [
+          "001_bottle",
+          "table"
+        ],
+        "impulse_norm_sum": 0.00039158877916634083
+      },
+      {
+        "bodies": [
+          "right_wheel_link",
+          "ground"
+        ],
+        "impulse_norm_sum": 0.0
+      },
+      {
+        "bodies": [
+          "001_bottle",
+          "table"
+        ],
+        "impulse_norm_sum": 0.00039197778096422553
+      },
+      {
+        "bodies": [
+          "fr_link5",
+          "fr_link3"
+        ],
+        "impulse_norm_sum": 0.0
+      },
+      {
+        "bodies": [
+          "fr_link5",
+          "fr_link2"
+        ],
+        "impulse_norm_sum": 0.0
+      },
+      {
+        "bodies": [
+          "fr_link6",
+          "fr_link4"
+        ],
+        "impulse_norm_sum": 0.0
+      },
+      {
+        "bodies": [
+          "rl_wheel_link",
+          "ground"
+        ],
+        "impulse_norm_sum": 0.0
+      },
+      {
+        "bodies": [
+          "rr_wheel_link",
+          "ground"
+        ],
+        "impulse_norm_sum": 0.0
+      },
+      {
+        "bodies": [
+          "left_wheel_link",
+          "ground"
+        ],
+        "impulse_norm_sum": 0.0
+      },
+      {
+        "bodies": [
+          "fl_link4",
+          "fl_link2"
+        ],
+        "impulse_norm_sum": 0.0
+      },
+      {
+        "bodies": [
+          "fr_link4",
+          "fr_link2"
+        ],
+        "impulse_norm_sum": 0.0
+      },
+      {
+        "bodies": [
+          "fr_link3",
+          "fr_link1"
+        ],
+        "impulse_norm_sum": 0.0
+      },
+      {
+        "bodies": [
+          "fr_link2",
+          "fr_base_link"
+        ],
+        "impulse_norm_sum": 0.0
+      },
+      {
+        "bodies": [
+          "fl_wheel_link",
+          "ground"
+        ],
+        "impulse_norm_sum": 0.0
+      },
+      {
+        "bodies": [
+          "fl_link2",
+          "fl_base_link"
+        ],
+        "impulse_norm_sum": 0.0
+      },
+      {
+        "bodies": [
+          "fl_link3",
+          "fl_link1"
+        ],
+        "impulse_norm_sum": 0.0
+      }
+    ],
+    "contacts_error": null,
+    "authoritative_eval_success": false,
+    "action_step": 0
+  },
+  "final": {
+    "values": {
+      "table_z_bias": 0.0,
+      "left_tcp_xyz": [
+        -0.028976616382089593,
+        -0.10853407300318443,
+        0.9774169374353312
+      ],
+      "right_tcp_xyz": [
+        0.08083677784054277,
+        -0.09020833514809597,
+        1.0489490367440366
+      ],
+      "left_gripper_open": false,
+      "right_gripper_open": false,
+      "left_gripper_value": 0.0,
+      "right_gripper_value": 0.0,
+      "bottle1_xyz": [
+        -0.23419231176376343,
+        0.30243539810180664,
+        0.7918878197669983
+      ],
+      "bottle1_quaternion_wxyz": [
+        0.609149158000946,
+        0.12167253345251083,
+        0.13740402460098267,
+        -0.7715266346931458
+      ],
+      "bottle2_xyz": [
+        0.07643594592809677,
+        -0.12514325976371765,
+        0.9087069034576416
+      ],
+      "bottle2_quaternion_wxyz": [
+        0.73835688829422,
+        0.66070556640625,
+        0.12810038030147552,
+        0.043449826538562775
+      ],
+      "bottle1_functional_xyz": [
+        -0.1098535470338047,
+        0.27431825791812636,
+        0.7837396087252455
+      ],
+      "bottle1_target_xyz": [
+        -0.06,
+        -0.105,
+        1
+      ],
+      "bottle2_functional_xyz": [
+        0.08609565810538583,
+        -0.11382469888589723,
+        0.9993949844612213
+      ],
+      "bottle2_target_xyz": [
+        0.06,
+        -0.105,
+        1
+      ]
+    },
+    "conditions": {
+      "bottle1_height": false,
+      "bottle1_target_x": true,
+      "bottle1_target_y": false,
+      "bottle2_height": true,
+      "bottle2_target_x": true,
+      "bottle2_target_y": true
+    },
+    "failed_conditions": [
+      "bottle1_height",
+      "bottle1_target_y"
+    ],
+    "all_conditions_met": false,
+    "measurements": {
+      "bottle1_target_xy_error": [
+        0.04985354703380471,
+        0.37931825791812634
+      ],
+      "bottle2_target_xy_error": [
+        0.026095658105385833,
+        0.008824698885897236
+      ]
+    },
+    "contacts": [
+      {
+        "bodies": [
+          "lr_link2",
+          "lr_base_link"
+        ],
+        "impulse_norm_sum": 0.0
+      },
+      {
+        "bodies": [
+          "lr_link4",
+          "lr_link2"
+        ],
+        "impulse_norm_sum": 0.0
+      },
+      {
+        "bodies": [
+          "lr_link5",
+          "lr_link2"
+        ],
+        "impulse_norm_sum": 0.0
+      },
+      {
+        "bodies": [
+          "lr_link5",
+          "lr_link3"
+        ],
+        "impulse_norm_sum": 0.0
+      },
+      {
+        "bodies": [
+          "lr_link6",
+          "lr_link4"
+        ],
+        "impulse_norm_sum": 0.0
+      },
+      {
+        "bodies": [
+          "fr_wheel_link",
+          "ground"
+        ],
+        "impulse_norm_sum": 0.0
+      },
+      {
+        "bodies": [
+          "fl_link6",
+          "fl_link4"
+        ],
+        "impulse_norm_sum": 0.0
+      },
+      {
+        "bodies": [
+          "fl_link5",
+          "fl_link3"
+        ],
+        "impulse_norm_sum": 0.0
+      },
+      {
+        "bodies": [
+          "rr_link2",
+          "rr_base_link"
+        ],
+        "impulse_norm_sum": 0.0
+      },
+      {
+        "bodies": [
+          "rr_link4",
+          "rr_link2"
+        ],
+        "impulse_norm_sum": 0.0
+      },
+      {
+        "bodies": [
+          "rr_link5",
+          "rr_link2"
+        ],
+        "impulse_norm_sum": 0.0
+      },
+      {
+        "bodies": [
+          "rr_link5",
+          "rr_link3"
+        ],
+        "impulse_norm_sum": 0.0
+      },
+      {
+        "bodies": [
+          "rr_link6",
+          "rr_link4"
+        ],
+        "impulse_norm_sum": 0.0
+      },
+      {
+        "bodies": [
+          "fl_link7",
+          "left_camera"
+        ],
+        "impulse_norm_sum": 0.0
+      },
+      {
+        "bodies": [
+          "fl_link8",
+          "left_camera"
+        ],
+        "impulse_norm_sum": 0.0
+      },
+      {
+        "bodies": [
+          "fl_link8",
+          "fl_link7"
+        ],
+        "impulse_norm_sum": 0.0012561676048790105
+      },
+      {
+        "bodies": [
+          "001_bottle",
+          "table"
+        ],
+        "impulse_norm_sum": 0.0
+      },
+      {
+        "bodies": [
+          "001_bottle",
+          "table"
+        ],
+        "impulse_norm_sum": 0.0003897704591508955
+      },
+      {
+        "bodies": [
+          "right_wheel_link",
+          "ground"
+        ],
+        "impulse_norm_sum": 0.0
+      },
+      {
+        "bodies": [
+          "right_camera",
+          "001_bottle"
+        ],
+        "impulse_norm_sum": 0.0
+      },
+      {
+        "bodies": [
+          "fr_link7",
+          "001_bottle"
+        ],
+        "impulse_norm_sum": 0.09339413791894913
+      },
+      {
+        "bodies": [
+          "fr_link7",
+          "001_bottle"
+        ],
+        "impulse_norm_sum": 0.027652429416775703
+      },
+      {
+        "bodies": [
+          "fr_link7",
+          "right_camera"
+        ],
+        "impulse_norm_sum": 0.0
+      },
+      {
+        "bodies": [
+          "fr_link7",
+          "001_bottle"
+        ],
+        "impulse_norm_sum": 0.0
+      },
+      {
+        "bodies": [
+          "fr_link8",
+          "001_bottle"
+        ],
+        "impulse_norm_sum": 0.08507983759045601
+      },
+      {
+        "bodies": [
+          "fr_link8",
+          "001_bottle"
+        ],
+        "impulse_norm_sum": 0.026348688348662108
+      },
+      {
+        "bodies": [
+          "fr_link8",
+          "right_camera"
+        ],
+        "impulse_norm_sum": 0.0
+      },
+      {
+        "bodies": [
+          "fr_link8",
+          "001_bottle"
+        ],
+        "impulse_norm_sum": 0.0
+      },
+      {
+        "bodies": [
+          "fr_link5",
+          "fr_link3"
+        ],
+        "impulse_norm_sum": 0.0
+      },
+      {
+        "bodies": [
+          "fr_link6",
+          "001_bottle"
+        ],
+        "impulse_norm_sum": 0.04080981947481632
+      },
+      {
+        "bodies": [
+          "fr_link6",
+          "001_bottle"
+        ],
+        "impulse_norm_sum": 0.0
+      },
+      {
+        "bodies": [
+          "fr_link6",
+          "001_bottle"
+        ],
+        "impulse_norm_sum": 0.0
+      },
+      {
+        "bodies": [
+          "fr_link6",
+          "fr_link4"
+        ],
+        "impulse_norm_sum": 0.0
+      },
+      {
+        "bodies": [
+          "rl_wheel_link",
+          "ground"
+        ],
+        "impulse_norm_sum": 0.0
+      },
+      {
+        "bodies": [
+          "rr_wheel_link",
+          "ground"
+        ],
+        "impulse_norm_sum": 0.0
+      },
+      {
+        "bodies": [
+          "left_wheel_link",
+          "ground"
+        ],
+        "impulse_norm_sum": 0.0
+      },
+      {
+        "bodies": [
+          "fr_link2",
+          "fr_base_link"
+        ],
+        "impulse_norm_sum": 0.0
+      },
+      {
+        "bodies": [
+          "fl_wheel_link",
+          "ground"
+        ],
+        "impulse_norm_sum": 0.0
+      },
+      {
+        "bodies": [
+          "fl_link2",
+          "fl_base_link"
+        ],
+        "impulse_norm_sum": 0.0
+      }
+    ],
+    "contacts_error": null,
+    "authoritative_eval_success": false,
+    "action_step": 400
+  },
+  "success": false,
+  "action_steps": 400,
+  "step_limit": 400,
+  "telemetry_errors": 0,
+  "telemetry_samples": 82,
+  "video_frames": 401,
+  "encoder_return_code": 0,
+  "finished_unix": 1795351746.9288583
+}

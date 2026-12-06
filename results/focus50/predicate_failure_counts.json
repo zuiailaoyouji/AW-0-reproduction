@@ -1,0 +1,48 @@
+{
+  "stack_blocks_two": {
+    "failure_count": 5,
+    "final_failed_predicate_counts": {
+      "position_x": 5,
+      "position_z": 5,
+      "left_gripper_open": 1,
+      "right_gripper_open": 1
+    },
+    "step_cap_failures": 5,
+    "diagnostic_result_disagreements": 0
+  },
+  "place_bread_skillet": {
+    "failure_count": 11,
+    "final_failed_predicate_counts": {
+      "bread_aligned_x": 10,
+      "bread_aligned_y": 11,
+      "bread_height": 9,
+      "skillet_target_height": 4
+    },
+    "step_cap_failures": 11,
+    "diagnostic_result_disagreements": 0
+  },
+  "pick_diverse_bottles": {
+    "failure_count": 22,
+    "final_failed_predicate_counts": {
+      "bottle1_height": 16,
+      "bottle1_target_x": 9,
+      "bottle1_target_y": 15,
+      "bottle2_height": 8,
+      "bottle2_target_x": 4,
+      "bottle2_target_y": 8
+    },
+    "step_cap_failures": 22,
+    "diagnostic_result_disagreements": 0
+  },
+  "lift_pot": {
+    "failure_count": 13,
+    "final_failed_predicate_counts": {
+      "pot_height": 9,
+      "left_contact_distance": 12,
+      "right_contact_distance": 8,
+      "pot_upright": 2
+    },
+    "step_cap_failures": 13,
+    "diagnostic_result_disagreements": 0
+  }
+}

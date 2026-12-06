@@ -1,0 +1,814 @@
+{
+  "task": "place_bread_skillet",
+  "episode": 3,
+  "scene_seed": 200012,
+  "instruction": "Move the golden brown bread with braided design from table into the smooth non-stick skillet",
+  "video_source": "actual_simulator_head_camera",
+  "video_fps": 10,
+  "video_frame_semantics": "one frame per control action plus final state",
+  "real_video": "episode.mp4",
+  "initial_model_ids": {
+    "bread_id": 0,
+    "skillet_id": 0
+  },
+  "instruction_sha256": "d40b7e88c812bcf5d3492f0a05854db2e83114f05cda75fd21e8ae6d85d843ff",
+  "initial": {
+    "values": {
+      "table_z_bias": 0.0,
+      "left_tcp_xyz": [
+        -0.3003234757280238,
+        -0.1938278794829461,
+        0.9419980225781791
+      ],
+      "right_tcp_xyz": [
+        0.30523320942415433,
+        -0.19280574546870868,
+        0.9409978088715331
+      ],
+      "left_gripper_open": true,
+      "right_gripper_open": true,
+      "left_gripper_value": 1.0,
+      "right_gripper_value": 1.0,
+      "bread_xyz": [
+        -0.20096339285373688,
+        -0.1620960682630539,
+        0.7406845092773438
+      ],
+      "bread_quaternion_wxyz": [
+        0.7066372036933899,
+        0.7042011022567749,
+        -0.04867470636963844,
+        -0.04894258826971054
+      ],
+      "skillet_xyz": [
+        0.18438094854354858,
+        -0.035918768495321274,
+        0.7424291372299194
+      ],
+      "skillet_quaternion_wxyz": [
+        -0.125075101852417,
+        -0.1250670850276947,
+        0.6959311962127686,
+        0.6959845423698425
+      ],
+      "skillet_target_xyz": [
+        0.1580084830064021,
+        0.03027712641972706,
+        0.7605939627802599
+      ]
+    },
+    "conditions": {
+      "bread_aligned_x": false,
+      "bread_aligned_y": false,
+      "bread_height": false,
+      "skillet_target_height": true
+    },
+    "failed_conditions": [
+      "bread_aligned_x",
+      "bread_aligned_y",
+      "bread_height"
+    ],
+    "all_conditions_met": false,
+    "measurements": {
+      "bread_target_xy_error": [
+        0.358971875860139,
+        0.19237319468278097
+      ],
+      "required_height": 0.76
+    },
+    "contacts": [
+      {
+        "bodies": [
+          "fl_link4",
+          "fl_link2"
+        ],
+        "impulse_norm_sum": 0.0
+      },
+      {
+        "bodies": [
+          "106_skillet",
+          "table"
+        ],
+        "impulse_norm_sum": 0.0
+      },
+      {
+        "bodies": [
+          "075_bread",
+          "table"
+        ],
+        "impulse_norm_sum": 0.0
+      },
+      {
+        "bodies": [
+          "lr_link2",
+          "lr_base_link"
+        ],
+        "impulse_norm_sum": 0.0
+      },
+      {
+        "bodies": [
+          "lr_link4",
+          "lr_link2"
+        ],
+        "impulse_norm_sum": 0.0
+      },
+      {
+        "bodies": [
+          "lr_link5",
+          "lr_link2"
+        ],
+        "impulse_norm_sum": 0.0
+      },
+      {
+        "bodies": [
+          "lr_link5",
+          "lr_link3"
+        ],
+        "impulse_norm_sum": 0.0
+      },
+      {
+        "bodies": [
+          "lr_link6",
+          "lr_link4"
+        ],
+        "impulse_norm_sum": 0.0
+      },
+      {
+        "bodies": [
+          "106_skillet",
+          "table"
+        ],
+        "impulse_norm_sum": 0.0
+      },
+      {
+        "bodies": [
+          "106_skillet",
+          "table"
+        ],
+        "impulse_norm_sum": 0.0
+      },
+      {
+        "bodies": [
+          "rr_link2",
+          "rr_base_link"
+        ],
+        "impulse_norm_sum": 0.0
+      },
+      {
+        "bodies": [
+          "075_bread",
+          "table"
+        ],
+        "impulse_norm_sum": 0.0
+      },
+      {
+        "bodies": [
+          "075_bread",
+          "table"
+        ],
+        "impulse_norm_sum": 3.9350481529254466e-05
+      },
+      {
+        "bodies": [
+          "075_bread",
+          "table"
+        ],
+        "impulse_norm_sum": 0.0
+      },
+      {
+        "bodies": [
+          "075_bread",
+          "table"
+        ],
+        "impulse_norm_sum": 0.0
+      },
+      {
+        "bodies": [
+          "106_skillet",
+          "table"
+        ],
+        "impulse_norm_sum": 0.0
+      },
+      {
+        "bodies": [
+          "106_skillet",
+          "table"
+        ],
+        "impulse_norm_sum": 0.0
+      },
+      {
+        "bodies": [
+          "106_skillet",
+          "table"
+        ],
+        "impulse_norm_sum": 0.0
+      },
+      {
+        "bodies": [
+          "rl_wheel_link",
+          "ground"
+        ],
+        "impulse_norm_sum": 0.0
+      },
+      {
+        "bodies": [
+          "075_bread",
+          "table"
+        ],
+        "impulse_norm_sum": 0.0
+      },
+      {
+        "bodies": [
+          "fl_link6",
+          "fl_link4"
+        ],
+        "impulse_norm_sum": 0.0
+      },
+      {
+        "bodies": [
+          "fl_link5",
+          "fl_link2"
+        ],
+        "impulse_norm_sum": 0.0
+      },
+      {
+        "bodies": [
+          "fl_link5",
+          "fl_link3"
+        ],
+        "impulse_norm_sum": 0.0
+      },
+      {
+        "bodies": [
+          "rr_link6",
+          "rr_link4"
+        ],
+        "impulse_norm_sum": 0.0
+      },
+      {
+        "bodies": [
+          "fl_link8",
+          "left_camera"
+        ],
+        "impulse_norm_sum": 0.0
+      },
+      {
+        "bodies": [
+          "106_skillet",
+          "table"
+        ],
+        "impulse_norm_sum": 0.0
+      },
+      {
+        "bodies": [
+          "106_skillet",
+          "table"
+        ],
+        "impulse_norm_sum": 0.0
+      },
+      {
+        "bodies": [
+          "106_skillet",
+          "table"
+        ],
+        "impulse_norm_sum": 0.0
+      },
+      {
+        "bodies": [
+          "106_skillet",
+          "table"
+        ],
+        "impulse_norm_sum": 0.0
+      },
+      {
+        "bodies": [
+          "fl_link2",
+          "fl_base_link"
+        ],
+        "impulse_norm_sum": 0.0
+      },
+      {
+        "bodies": [
+          "fr_link5",
+          "fr_link3"
+        ],
+        "impulse_norm_sum": 0.0
+      },
+      {
+        "bodies": [
+          "fr_link5",
+          "fr_link2"
+        ],
+        "impulse_norm_sum": 0.0
+      },
+      {
+        "bodies": [
+          "fr_link6",
+          "fr_link4"
+        ],
+        "impulse_norm_sum": 0.0
+      },
+      {
+        "bodies": [
+          "075_bread",
+          "table"
+        ],
+        "impulse_norm_sum": 0.0
+      },
+      {
+        "bodies": [
+          "106_skillet",
+          "table"
+        ],
+        "impulse_norm_sum": 0.0
+      },
+      {
+        "bodies": [
+          "fl_link7",
+          "left_camera"
+        ],
+        "impulse_norm_sum": 0.0
+      },
+      {
+        "bodies": [
+          "rr_wheel_link",
+          "ground"
+        ],
+        "impulse_norm_sum": 0.0
+      },
+      {
+        "bodies": [
+          "fl_link3",
+          "fl_link1"
+        ],
+        "impulse_norm_sum": 0.0
+      },
+      {
+        "bodies": [
+          "fr_link8",
+          "right_camera"
+        ],
+        "impulse_norm_sum": 0.0
+      },
+      {
+        "bodies": [
+          "fr_link7",
+          "right_camera"
+        ],
+        "impulse_norm_sum": 0.0
+      },
+      {
+        "bodies": [
+          "fr_link4",
+          "fr_link2"
+        ],
+        "impulse_norm_sum": 0.0
+      },
+      {
+        "bodies": [
+          "fr_link3",
+          "fr_link1"
+        ],
+        "impulse_norm_sum": 0.0
+      },
+      {
+        "bodies": [
+          "106_skillet",
+          "table"
+        ],
+        "impulse_norm_sum": 0.0
+      },
+      {
+        "bodies": [
+          "106_skillet",
+          "table"
+        ],
+        "impulse_norm_sum": 0.0
+      },
+      {
+        "bodies": [
+          "106_skillet",
+          "table"
+        ],
+        "impulse_norm_sum": 0.0
+      },
+      {
+        "bodies": [
+          "106_skillet",
+          "table"
+        ],
+        "impulse_norm_sum": 0.0002483102070982568
+      },
+      {
+        "bodies": [
+          "106_skillet",
+          "table"
+        ],
+        "impulse_norm_sum": 0.00013982092787045985
+      },
+      {
+        "bodies": [
+          "fl_wheel_link",
+          "ground"
+        ],
+        "impulse_norm_sum": 0.0
+      },
+      {
+        "bodies": [
+          "left_wheel_link",
+          "ground"
+        ],
+        "impulse_norm_sum": 0.0
+      },
+      {
+        "bodies": [
+          "right_wheel_link",
+          "ground"
+        ],
+        "impulse_norm_sum": 0.0
+      },
+      {
+        "bodies": [
+          "fr_wheel_link",
+          "ground"
+        ],
+        "impulse_norm_sum": 0.0
+      },
+      {
+        "bodies": [
+          "075_bread",
+          "table"
+        ],
+        "impulse_norm_sum": 0.0
+      },
+      {
+        "bodies": [
+          "075_bread",
+          "table"
+        ],
+        "impulse_norm_sum": 0.0
+      },
+      {
+        "bodies": [
+          "fr_link2",
+          "fr_base_link"
+        ],
+        "impulse_norm_sum": 0.0
+      },
+      {
+        "bodies": [
+          "rr_link4",
+          "rr_link2"
+        ],
+        "impulse_norm_sum": 0.0
+      },
+      {
+        "bodies": [
+          "rr_link5",
+          "rr_link2"
+        ],
+        "impulse_norm_sum": 0.0
+      },
+      {
+        "bodies": [
+          "rr_link5",
+          "rr_link3"
+        ],
+        "impulse_norm_sum": 0.0
+      }
+    ],
+    "contacts_error": null,
+    "authoritative_eval_success": false,
+    "action_step": 0
+  },
+  "final": {
+    "values": {
+      "table_z_bias": 0.0,
+      "left_tcp_xyz": [
+        -0.12005410549514295,
+        -0.1001598079869925,
+        0.9296958059060948
+      ],
+      "right_tcp_xyz": [
+        0.0477850701861482,
+        -0.07333649448437292,
+        0.8144382385374511
+      ],
+      "left_gripper_open": true,
+      "right_gripper_open": false,
+      "left_gripper_value": 1.0,
+      "right_gripper_value": 0.00390625,
+      "bread_xyz": [
+        -1.0335404872894287,
+        0.3366900086402893,
+        0.03257539123296738
+      ],
+      "bread_quaternion_wxyz": [
+        0.21427085995674133,
+        -0.20451965928077698,
+        0.6766831874847412,
+        -0.6740620136260986
+      ],
+      "skillet_xyz": [
+        -0.024377524852752686,
+        -0.0902705118060112,
+        0.7860771417617798
+      ],
+      "skillet_quaternion_wxyz": [
+        -0.561943769454956,
+        -0.5356266498565674,
+        0.4497278332710266,
+        0.4416655898094177
+      ],
+      "skillet_target_xyz": [
+        -0.093479994148119,
+        -0.10583744859547825,
+        0.8058226085621557
+      ]
+    },
+    "conditions": {
+      "bread_aligned_x": false,
+      "bread_aligned_y": false,
+      "bread_height": false,
+      "skillet_target_height": true
+    },
+    "failed_conditions": [
+      "bread_aligned_x",
+      "bread_aligned_y",
+      "bread_height"
+    ],
+    "all_conditions_met": false,
+    "measurements": {
+      "bread_target_xy_error": [
+        0.9400604931413097,
+        0.4425274572357676
+      ],
+      "required_height": 0.76
+    },
+    "contacts": [
+      {
+        "bodies": [
+          "075_bread",
+          "ground"
+        ],
+        "impulse_norm_sum": 0.0
+      },
+      {
+        "bodies": [
+          "lr_link2",
+          "lr_base_link"
+        ],
+        "impulse_norm_sum": 0.0
+      },
+      {
+        "bodies": [
+          "lr_link4",
+          "lr_link2"
+        ],
+        "impulse_norm_sum": 0.0
+      },
+      {
+        "bodies": [
+          "lr_link5",
+          "lr_link2"
+        ],
+        "impulse_norm_sum": 0.0
+      },
+      {
+        "bodies": [
+          "lr_link5",
+          "lr_link3"
+        ],
+        "impulse_norm_sum": 0.0
+      },
+      {
+        "bodies": [
+          "lr_link6",
+          "lr_link4"
+        ],
+        "impulse_norm_sum": 0.0
+      },
+      {
+        "bodies": [
+          "rr_link2",
+          "rr_base_link"
+        ],
+        "impulse_norm_sum": 0.0
+      },
+      {
+        "bodies": [
+          "075_bread",
+          "ground"
+        ],
+        "impulse_norm_sum": 0.0
+      },
+      {
+        "bodies": [
+          "075_bread",
+          "ground"
+        ],
+        "impulse_norm_sum": 0.0
+      },
+      {
+        "bodies": [
+          "075_bread",
+          "ground"
+        ],
+        "impulse_norm_sum": 0.0
+      },
+      {
+        "bodies": [
+          "075_bread",
+          "ground"
+        ],
+        "impulse_norm_sum": 0.0
+      },
+      {
+        "bodies": [
+          "rl_wheel_link",
+          "ground"
+        ],
+        "impulse_norm_sum": 0.0
+      },
+      {
+        "bodies": [
+          "075_bread",
+          "ground"
+        ],
+        "impulse_norm_sum": 0.0
+      },
+      {
+        "bodies": [
+          "fl_link6",
+          "fl_link4"
+        ],
+        "impulse_norm_sum": 0.0
+      },
+      {
+        "bodies": [
+          "fl_link5",
+          "fl_link3"
+        ],
+        "impulse_norm_sum": 0.0
+      },
+      {
+        "bodies": [
+          "rr_link6",
+          "rr_link4"
+        ],
+        "impulse_norm_sum": 0.0
+      },
+      {
+        "bodies": [
+          "fl_link2",
+          "fl_base_link"
+        ],
+        "impulse_norm_sum": 0.0
+      },
+      {
+        "bodies": [
+          "fr_link5",
+          "fr_link3"
+        ],
+        "impulse_norm_sum": 0.0
+      },
+      {
+        "bodies": [
+          "fr_link6",
+          "fr_link4"
+        ],
+        "impulse_norm_sum": 0.0
+      },
+      {
+        "bodies": [
+          "075_bread",
+          "ground"
+        ],
+        "impulse_norm_sum": 1.9685476218000986e-05
+      },
+      {
+        "bodies": [
+          "rr_wheel_link",
+          "ground"
+        ],
+        "impulse_norm_sum": 0.0
+      },
+      {
+        "bodies": [
+          "fr_link8",
+          "106_skillet"
+        ],
+        "impulse_norm_sum": 0.0715095829218626
+      },
+      {
+        "bodies": [
+          "fr_link8",
+          "fr_link7"
+        ],
+        "impulse_norm_sum": 0.0
+      },
+      {
+        "bodies": [
+          "fr_link8",
+          "right_camera"
+        ],
+        "impulse_norm_sum": 0.0
+      },
+      {
+        "bodies": [
+          "fr_link7",
+          "106_skillet"
+        ],
+        "impulse_norm_sum": 0.07295569970489169
+      },
+      {
+        "bodies": [
+          "fr_link7",
+          "right_camera"
+        ],
+        "impulse_norm_sum": 0.0
+      },
+      {
+        "bodies": [
+          "fl_wheel_link",
+          "ground"
+        ],
+        "impulse_norm_sum": 0.0
+      },
+      {
+        "bodies": [
+          "left_wheel_link",
+          "ground"
+        ],
+        "impulse_norm_sum": 0.0
+      },
+      {
+        "bodies": [
+          "right_wheel_link",
+          "ground"
+        ],
+        "impulse_norm_sum": 0.0
+      },
+      {
+        "bodies": [
+          "fr_wheel_link",
+          "ground"
+        ],
+        "impulse_norm_sum": 0.0
+      },
+      {
+        "bodies": [
+          "075_bread",
+          "ground"
+        ],
+        "impulse_norm_sum": 1.955018706212286e-05
+      },
+      {
+        "bodies": [
+          "075_bread",
+          "ground"
+        ],
+        "impulse_norm_sum": 0.0
+      },
+      {
+        "bodies": [
+          "fr_link2",
+          "fr_base_link"
+        ],
+        "impulse_norm_sum": 0.0
+      },
+      {
+        "bodies": [
+          "rr_link4",
+          "rr_link2"
+        ],
+        "impulse_norm_sum": 0.0
+      },
+      {
+        "bodies": [
+          "rr_link5",
+          "rr_link2"
+        ],
+        "impulse_norm_sum": 0.0
+      },
+      {
+        "bodies": [
+          "rr_link5",
+          "rr_link3"
+        ],
+        "impulse_norm_sum": 0.0
+      }
+    ],
+    "contacts_error": null,
+    "authoritative_eval_success": false,
+    "action_step": 500
+  },
+  "success": false,
+  "action_steps": 500,
+  "step_limit": 500,
+  "telemetry_errors": 0,
+  "telemetry_samples": 102,
+  "video_frames": 501,
+  "encoder_return_code": 0,
+  "finished_unix": 1795352141.8621469
+}

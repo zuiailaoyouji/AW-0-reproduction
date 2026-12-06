@@ -1,0 +1,5 @@
+task,status,successes,completed_episodes,target_episodes,success_percent,paper_clean_percent,delta_percentage_points,previous_10_success_percent,replayed_seed0_successes,replayed_seed0_episodes,new_seed_groups_successes,new_seed_groups_episodes,peak_gib_including_driver,wall_minutes,validated_real_videos,ci95_low,ci95_high
+stack_blocks_two,completed,45,50,50,90.0,70.0,20.0,40.0,10,10,35,40,33.13934326171875,225.19182158388818,50,78.63976856252035,95.65242350681096
+place_bread_skillet,completed,39,50,50,78.0,90.0,-12.0,60.0,9,10,30,40,33.8896484375,191.6493023639545,50,64.75845041874634,87.24608402978559
+pick_diverse_bottles,completed,28,50,50,56.00000000000001,76.0,-19.999999999999993,50.0,7,10,21,40,33.5751953125,196.24085698882118,50,42.30602802165686,68.83780078874284
+lift_pot,completed,37,50,50,74.0,90.0,-16.0,70.0,4,10,33,40,33.4091796875,209.93766881503785,50,60.44684273515117,84.12847250644762

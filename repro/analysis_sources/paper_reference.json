@@ -1,0 +1,523 @@
+{
+  "source_url": "https://arxiv.org/html/2610.30136v1#A10.T11",
+  "paper": "Agentic World Action Models",
+  "arxiv_id": "2610.30136v1",
+  "table": 11,
+  "retrieved_at": "2026-11-19T13:56:28.055148+08:00",
+  "source_file": "agentic_wam_2610.30136v1.html",
+  "source_sha256": "6f7b976ff9b5e64d5f8257b86dd04d49274ddf40fb455d5b09e170349313c492",
+  "num_tasks": 50,
+  "paper_rollouts_per_task_per_setting": 50,
+  "code_default_rollouts_per_task_per_setting": 100,
+  "paper_aw0_clean_mean_percent": 80.8,
+  "paper_aw0_random_mean_percent": 20.6,
+  "paper_aw0_hybrid_clean_mean_percent": 63.1,
+  "notes": [
+    "Main comparison uses default AW-0 clean, matching the local pure WAM mode.",
+    "Paper evaluation: 50 rollouts/task/setting; pinned code defaults to 100; this preliminary local run uses 10.",
+    "Paper latency hardware is RTX 5090. The generation table lists 4 joint-denoising steps, but public RoboTwin wam.yaml specifies 20. A speed ratio is not a controlled comparison.",
+    "Release manifest full_benchmark_remeasured=false is a release-validation limitation, not evidence of a particular failure cause."
+  ],
+  "tasks": {
+    "adjust_bottle": {
+      "task": "adjust_bottle",
+      "display_name": "Adjust Bottle",
+      "aw0_clean_percent": 100.0,
+      "aw0_random_percent": 50.0,
+      "hybrid_clean_percent": 90.0,
+      "hybrid_random_percent": 48.0,
+      "rollouts_per_setting": 50,
+      "aw0_clean_successes": 50
+    },
+    "beat_block_hammer": {
+      "task": "beat_block_hammer",
+      "display_name": "Beat Block Hammer",
+      "aw0_clean_percent": 94.0,
+      "aw0_random_percent": 28.0,
+      "hybrid_clean_percent": 46.0,
+      "hybrid_random_percent": 24.0,
+      "rollouts_per_setting": 50,
+      "aw0_clean_successes": 47
+    },
+    "blocks_ranking_rgb": {
+      "task": "blocks_ranking_rgb",
+      "display_name": "Blocks Ranking RGB",
+      "aw0_clean_percent": 96.0,
+      "aw0_random_percent": 32.0,
+      "hybrid_clean_percent": 94.0,
+      "hybrid_random_percent": 82.0,
+      "rollouts_per_setting": 50,
+      "aw0_clean_successes": 48
+    },
+    "blocks_ranking_size": {
+      "task": "blocks_ranking_size",
+      "display_name": "Blocks Ranking Size",
+      "aw0_clean_percent": 56.0,
+      "aw0_random_percent": 0.0,
+      "hybrid_clean_percent": 64.0,
+      "hybrid_random_percent": 50.0,
+      "rollouts_per_setting": 50,
+      "aw0_clean_successes": 28
+    },
+    "click_alarmclock": {
+      "task": "click_alarmclock",
+      "display_name": "Click Alarmclock",
+      "aw0_clean_percent": 96.0,
+      "aw0_random_percent": 56.0,
+      "hybrid_clean_percent": 100.0,
+      "hybrid_random_percent": 62.0,
+      "rollouts_per_setting": 50,
+      "aw0_clean_successes": 48
+    },
+    "click_bell": {
+      "task": "click_bell",
+      "display_name": "Click Bell",
+      "aw0_clean_percent": 96.0,
+      "aw0_random_percent": 18.0,
+      "hybrid_clean_percent": 100.0,
+      "hybrid_random_percent": 72.0,
+      "rollouts_per_setting": 50,
+      "aw0_clean_successes": 48
+    },
+    "dump_bin_bigbin": {
+      "task": "dump_bin_bigbin",
+      "display_name": "Dump Bin Bigbin",
+      "aw0_clean_percent": 98.0,
+      "aw0_random_percent": 20.0,
+      "hybrid_clean_percent": 78.0,
+      "hybrid_random_percent": 14.0,
+      "rollouts_per_setting": 50,
+      "aw0_clean_successes": 49
+    },
+    "grab_roller": {
+      "task": "grab_roller",
+      "display_name": "Grab Roller",
+      "aw0_clean_percent": 100.0,
+      "aw0_random_percent": 32.0,
+      "hybrid_clean_percent": 92.0,
+      "hybrid_random_percent": 50.0,
+      "rollouts_per_setting": 50,
+      "aw0_clean_successes": 50
+    },
+    "handover_block": {
+      "task": "handover_block",
+      "display_name": "Handover Block",
+      "aw0_clean_percent": 82.0,
+      "aw0_random_percent": 0.0,
+      "hybrid_clean_percent": 4.0,
+      "hybrid_random_percent": 0.0,
+      "rollouts_per_setting": 50,
+      "aw0_clean_successes": 41
+    },
+    "handover_mic": {
+      "task": "handover_mic",
+      "display_name": "Handover Mic",
+      "aw0_clean_percent": 98.0,
+      "aw0_random_percent": 12.0,
+      "hybrid_clean_percent": 34.0,
+      "hybrid_random_percent": 2.0,
+      "rollouts_per_setting": 50,
+      "aw0_clean_successes": 49
+    },
+    "hanging_mug": {
+      "task": "hanging_mug",
+      "display_name": "Hanging Mug",
+      "aw0_clean_percent": 30.0,
+      "aw0_random_percent": 0.0,
+      "hybrid_clean_percent": 2.0,
+      "hybrid_random_percent": 0.0,
+      "rollouts_per_setting": 50,
+      "aw0_clean_successes": 15
+    },
+    "lift_pot": {
+      "task": "lift_pot",
+      "display_name": "Lift Pot",
+      "aw0_clean_percent": 90.0,
+      "aw0_random_percent": 4.0,
+      "hybrid_clean_percent": 66.0,
+      "hybrid_random_percent": 0.0,
+      "rollouts_per_setting": 50,
+      "aw0_clean_successes": 45
+    },
+    "move_can_pot": {
+      "task": "move_can_pot",
+      "display_name": "Move Can Pot",
+      "aw0_clean_percent": 76.0,
+      "aw0_random_percent": 6.0,
+      "hybrid_clean_percent": 82.0,
+      "hybrid_random_percent": 52.0,
+      "rollouts_per_setting": 50,
+      "aw0_clean_successes": 38
+    },
+    "move_pillbottle_pad": {
+      "task": "move_pillbottle_pad",
+      "display_name": "Move Pillbottle Pad",
+      "aw0_clean_percent": 92.0,
+      "aw0_random_percent": 6.0,
+      "hybrid_clean_percent": 96.0,
+      "hybrid_random_percent": 6.0,
+      "rollouts_per_setting": 50,
+      "aw0_clean_successes": 46
+    },
+    "move_playingcard_away": {
+      "task": "move_playingcard_away",
+      "display_name": "Move Playingcard Away",
+      "aw0_clean_percent": 100.0,
+      "aw0_random_percent": 46.0,
+      "hybrid_clean_percent": 86.0,
+      "hybrid_random_percent": 30.0,
+      "rollouts_per_setting": 50,
+      "aw0_clean_successes": 50
+    },
+    "move_stapler_pad": {
+      "task": "move_stapler_pad",
+      "display_name": "Move Stapler Pad",
+      "aw0_clean_percent": 38.0,
+      "aw0_random_percent": 0.0,
+      "hybrid_clean_percent": 26.0,
+      "hybrid_random_percent": 2.0,
+      "rollouts_per_setting": 50,
+      "aw0_clean_successes": 19
+    },
+    "open_laptop": {
+      "task": "open_laptop",
+      "display_name": "Open Laptop",
+      "aw0_clean_percent": 84.0,
+      "aw0_random_percent": 38.0,
+      "hybrid_clean_percent": 72.0,
+      "hybrid_random_percent": 48.0,
+      "rollouts_per_setting": 50,
+      "aw0_clean_successes": 42
+    },
+    "open_microwave": {
+      "task": "open_microwave",
+      "display_name": "Open Microwave",
+      "aw0_clean_percent": 20.0,
+      "aw0_random_percent": 4.0,
+      "hybrid_clean_percent": 46.0,
+      "hybrid_random_percent": 24.0,
+      "rollouts_per_setting": 50,
+      "aw0_clean_successes": 10
+    },
+    "pick_diverse_bottles": {
+      "task": "pick_diverse_bottles",
+      "display_name": "Pick Diverse Bottles",
+      "aw0_clean_percent": 76.0,
+      "aw0_random_percent": 36.0,
+      "hybrid_clean_percent": 74.0,
+      "hybrid_random_percent": 32.0,
+      "rollouts_per_setting": 50,
+      "aw0_clean_successes": 38
+    },
+    "pick_dual_bottles": {
+      "task": "pick_dual_bottles",
+      "display_name": "Pick Dual Bottles",
+      "aw0_clean_percent": 80.0,
+      "aw0_random_percent": 28.0,
+      "hybrid_clean_percent": 96.0,
+      "hybrid_random_percent": 28.0,
+      "rollouts_per_setting": 50,
+      "aw0_clean_successes": 40
+    },
+    "place_a2b_left": {
+      "task": "place_a2b_left",
+      "display_name": "Place A2B Left",
+      "aw0_clean_percent": 84.0,
+      "aw0_random_percent": 30.0,
+      "hybrid_clean_percent": 98.0,
+      "hybrid_random_percent": 58.0,
+      "rollouts_per_setting": 50,
+      "aw0_clean_successes": 42
+    },
+    "place_a2b_right": {
+      "task": "place_a2b_right",
+      "display_name": "Place A2B Right",
+      "aw0_clean_percent": 80.0,
+      "aw0_random_percent": 26.0,
+      "hybrid_clean_percent": 96.0,
+      "hybrid_random_percent": 80.0,
+      "rollouts_per_setting": 50,
+      "aw0_clean_successes": 40
+    },
+    "place_bread_basket": {
+      "task": "place_bread_basket",
+      "display_name": "Place Bread Basket",
+      "aw0_clean_percent": 92.0,
+      "aw0_random_percent": 20.0,
+      "hybrid_clean_percent": 80.0,
+      "hybrid_random_percent": 6.0,
+      "rollouts_per_setting": 50,
+      "aw0_clean_successes": 46
+    },
+    "place_bread_skillet": {
+      "task": "place_bread_skillet",
+      "display_name": "Place Bread Skillet",
+      "aw0_clean_percent": 90.0,
+      "aw0_random_percent": 14.0,
+      "hybrid_clean_percent": 24.0,
+      "hybrid_random_percent": 2.0,
+      "rollouts_per_setting": 50,
+      "aw0_clean_successes": 45
+    },
+    "place_burger_fries": {
+      "task": "place_burger_fries",
+      "display_name": "Place Burger Fries",
+      "aw0_clean_percent": 94.0,
+      "aw0_random_percent": 20.0,
+      "hybrid_clean_percent": 66.0,
+      "hybrid_random_percent": 22.0,
+      "rollouts_per_setting": 50,
+      "aw0_clean_successes": 47
+    },
+    "place_can_basket": {
+      "task": "place_can_basket",
+      "display_name": "Place Can Basket",
+      "aw0_clean_percent": 70.0,
+      "aw0_random_percent": 8.0,
+      "hybrid_clean_percent": 26.0,
+      "hybrid_random_percent": 8.0,
+      "rollouts_per_setting": 50,
+      "aw0_clean_successes": 35
+    },
+    "place_cans_plasticbox": {
+      "task": "place_cans_plasticbox",
+      "display_name": "Place Cans Plasticbox",
+      "aw0_clean_percent": 98.0,
+      "aw0_random_percent": 12.0,
+      "hybrid_clean_percent": 80.0,
+      "hybrid_random_percent": 34.0,
+      "rollouts_per_setting": 50,
+      "aw0_clean_successes": 49
+    },
+    "place_container_plate": {
+      "task": "place_container_plate",
+      "display_name": "Place Container Plate",
+      "aw0_clean_percent": 94.0,
+      "aw0_random_percent": 26.0,
+      "hybrid_clean_percent": 86.0,
+      "hybrid_random_percent": 22.0,
+      "rollouts_per_setting": 50,
+      "aw0_clean_successes": 47
+    },
+    "place_dual_shoes": {
+      "task": "place_dual_shoes",
+      "display_name": "Place Dual Shoes",
+      "aw0_clean_percent": 64.0,
+      "aw0_random_percent": 12.0,
+      "hybrid_clean_percent": 2.0,
+      "hybrid_random_percent": 2.0,
+      "rollouts_per_setting": 50,
+      "aw0_clean_successes": 32
+    },
+    "place_empty_cup": {
+      "task": "place_empty_cup",
+      "display_name": "Place Empty Cup",
+      "aw0_clean_percent": 98.0,
+      "aw0_random_percent": 16.0,
+      "hybrid_clean_percent": 96.0,
+      "hybrid_random_percent": 14.0,
+      "rollouts_per_setting": 50,
+      "aw0_clean_successes": 49
+    },
+    "place_fan": {
+      "task": "place_fan",
+      "display_name": "Place Fan",
+      "aw0_clean_percent": 70.0,
+      "aw0_random_percent": 4.0,
+      "hybrid_clean_percent": 16.0,
+      "hybrid_random_percent": 10.0,
+      "rollouts_per_setting": 50,
+      "aw0_clean_successes": 35
+    },
+    "place_mouse_pad": {
+      "task": "place_mouse_pad",
+      "display_name": "Place Mouse Pad",
+      "aw0_clean_percent": 64.0,
+      "aw0_random_percent": 0.0,
+      "hybrid_clean_percent": 18.0,
+      "hybrid_random_percent": 4.0,
+      "rollouts_per_setting": 50,
+      "aw0_clean_successes": 32
+    },
+    "place_object_basket": {
+      "task": "place_object_basket",
+      "display_name": "Place Object Basket",
+      "aw0_clean_percent": 84.0,
+      "aw0_random_percent": 14.0,
+      "hybrid_clean_percent": 50.0,
+      "hybrid_random_percent": 4.0,
+      "rollouts_per_setting": 50,
+      "aw0_clean_successes": 42
+    },
+    "place_object_scale": {
+      "task": "place_object_scale",
+      "display_name": "Place Object Scale",
+      "aw0_clean_percent": 70.0,
+      "aw0_random_percent": 18.0,
+      "hybrid_clean_percent": 88.0,
+      "hybrid_random_percent": 50.0,
+      "rollouts_per_setting": 50,
+      "aw0_clean_successes": 35
+    },
+    "place_object_stand": {
+      "task": "place_object_stand",
+      "display_name": "Place Object Stand",
+      "aw0_clean_percent": 92.0,
+      "aw0_random_percent": 26.0,
+      "hybrid_clean_percent": 62.0,
+      "hybrid_random_percent": 56.0,
+      "rollouts_per_setting": 50,
+      "aw0_clean_successes": 46
+    },
+    "place_phone_stand": {
+      "task": "place_phone_stand",
+      "display_name": "Place Phone Stand",
+      "aw0_clean_percent": 90.0,
+      "aw0_random_percent": 22.0,
+      "hybrid_clean_percent": 82.0,
+      "hybrid_random_percent": 54.0,
+      "rollouts_per_setting": 50,
+      "aw0_clean_successes": 45
+    },
+    "place_shoe": {
+      "task": "place_shoe",
+      "display_name": "Place Shoe",
+      "aw0_clean_percent": 78.0,
+      "aw0_random_percent": 22.0,
+      "hybrid_clean_percent": 60.0,
+      "hybrid_random_percent": 30.0,
+      "rollouts_per_setting": 50,
+      "aw0_clean_successes": 39
+    },
+    "press_stapler": {
+      "task": "press_stapler",
+      "display_name": "Press Stapler",
+      "aw0_clean_percent": 86.0,
+      "aw0_random_percent": 8.0,
+      "hybrid_clean_percent": 100.0,
+      "hybrid_random_percent": 68.0,
+      "rollouts_per_setting": 50,
+      "aw0_clean_successes": 43
+    },
+    "put_bottles_dustbin": {
+      "task": "put_bottles_dustbin",
+      "display_name": "Put Bottles Dustbin",
+      "aw0_clean_percent": 86.0,
+      "aw0_random_percent": 12.0,
+      "hybrid_clean_percent": 14.0,
+      "hybrid_random_percent": 0.0,
+      "rollouts_per_setting": 50,
+      "aw0_clean_successes": 43
+    },
+    "put_object_cabinet": {
+      "task": "put_object_cabinet",
+      "display_name": "Put Object Cabinet",
+      "aw0_clean_percent": 56.0,
+      "aw0_random_percent": 6.0,
+      "hybrid_clean_percent": 66.0,
+      "hybrid_random_percent": 0.0,
+      "rollouts_per_setting": 50,
+      "aw0_clean_successes": 28
+    },
+    "rotate_qrcode": {
+      "task": "rotate_qrcode",
+      "display_name": "Rotate QRcode",
+      "aw0_clean_percent": 70.0,
+      "aw0_random_percent": 4.0,
+      "hybrid_clean_percent": 40.0,
+      "hybrid_random_percent": 28.0,
+      "rollouts_per_setting": 50,
+      "aw0_clean_successes": 35
+    },
+    "scan_object": {
+      "task": "scan_object",
+      "display_name": "Scan Object",
+      "aw0_clean_percent": 68.0,
+      "aw0_random_percent": 10.0,
+      "hybrid_clean_percent": 16.0,
+      "hybrid_random_percent": 10.0,
+      "rollouts_per_setting": 50,
+      "aw0_clean_successes": 34
+    },
+    "shake_bottle_horizontally": {
+      "task": "shake_bottle_horizontally",
+      "display_name": "Shake Bottle Horizontally",
+      "aw0_clean_percent": 100.0,
+      "aw0_random_percent": 62.0,
+      "hybrid_clean_percent": 100.0,
+      "hybrid_random_percent": 26.0,
+      "rollouts_per_setting": 50,
+      "aw0_clean_successes": 50
+    },
+    "shake_bottle": {
+      "task": "shake_bottle",
+      "display_name": "Shake Bottle",
+      "aw0_clean_percent": 100.0,
+      "aw0_random_percent": 58.0,
+      "hybrid_clean_percent": 94.0,
+      "hybrid_random_percent": 30.0,
+      "rollouts_per_setting": 50,
+      "aw0_clean_successes": 50
+    },
+    "stack_blocks_three": {
+      "task": "stack_blocks_three",
+      "display_name": "Stack Blocks Three",
+      "aw0_clean_percent": 92.0,
+      "aw0_random_percent": 18.0,
+      "hybrid_clean_percent": 62.0,
+      "hybrid_random_percent": 56.0,
+      "rollouts_per_setting": 50,
+      "aw0_clean_successes": 46
+    },
+    "stack_blocks_two": {
+      "task": "stack_blocks_two",
+      "display_name": "Stack Blocks Two",
+      "aw0_clean_percent": 70.0,
+      "aw0_random_percent": 18.0,
+      "hybrid_clean_percent": 80.0,
+      "hybrid_random_percent": 82.0,
+      "rollouts_per_setting": 50,
+      "aw0_clean_successes": 35
+    },
+    "stack_bowls_three": {
+      "task": "stack_bowls_three",
+      "display_name": "Stack Bowls Three",
+      "aw0_clean_percent": 78.0,
+      "aw0_random_percent": 40.0,
+      "hybrid_clean_percent": 44.0,
+      "hybrid_random_percent": 4.0,
+      "rollouts_per_setting": 50,
+      "aw0_clean_successes": 39
+    },
+    "stack_bowls_two": {
+      "task": "stack_bowls_two",
+      "display_name": "Stack Bowls Two",
+      "aw0_clean_percent": 98.0,
+      "aw0_random_percent": 56.0,
+      "hybrid_clean_percent": 52.0,
+      "hybrid_random_percent": 44.0,
+      "rollouts_per_setting": 50,
+      "aw0_clean_successes": 49
+    },
+    "stamp_seal": {
+      "task": "stamp_seal",
+      "display_name": "Stamp Seal",
+      "aw0_clean_percent": 78.0,
+      "aw0_random_percent": 2.0,
+      "hybrid_clean_percent": 58.0,
+      "hybrid_random_percent": 4.0,
+      "rollouts_per_setting": 50,
+      "aw0_clean_successes": 39
+    },
+    "turn_switch": {
+      "task": "turn_switch",
+      "display_name": "Turn Switch",
+      "aw0_clean_percent": 44.0,
+      "aw0_random_percent": 28.0,
+      "hybrid_clean_percent": 52.0,
+      "hybrid_random_percent": 28.0,
+      "rollouts_per_setting": 50,
+      "aw0_clean_successes": 22
+    }
+  }
+}

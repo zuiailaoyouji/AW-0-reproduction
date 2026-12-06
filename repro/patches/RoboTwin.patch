@@ -1,0 +1,76 @@
+diff --git a/script/eval_policy.py b/script/eval_policy.py
+index eded198..a23b07a 100644
+--- a/script/eval_policy.py
++++ b/script/eval_policy.py
+@@ -19,6 +19,7 @@ import importlib
+ import argparse
+ import pdb
+ 
++from script.eval_result import create_eval_result_directory
+ from generate_episode_instructions import *
+ 
+ current_file_path = os.path.abspath(__file__)
+@@ -121,8 +122,9 @@ def main(usr_args):
+     else:
+         embodiment_name = str(embodiment_type[0]) + "+" + str(embodiment_type[1])
+ 
+-    save_dir = Path(f"eval_result/{task_name}/{policy_name}/{task_config}/{ckpt_setting}/{current_time}")
+-    save_dir.mkdir(parents=True, exist_ok=True)
++    save_dir = create_eval_result_directory(
++        task_name, policy_name, task_config, ckpt_setting, current_time
++    )
+ 
+     if args["eval_video_log"]:
+         video_save_dir = save_dir
+diff --git a/script/eval_policy_client.py b/script/eval_policy_client.py
+index 22e418a..e50df2a 100644
+--- a/script/eval_policy_client.py
++++ b/script/eval_policy_client.py
+@@ -19,6 +19,7 @@ import importlib
+ import argparse
+ import pdb
+ 
++from script.eval_result import create_eval_result_directory
+ from generate_episode_instructions import *
+ 
+ 
+@@ -288,8 +289,9 @@ def main(usr_args):
+     else:
+         embodiment_name = str(embodiment_type[0]) + "+" + str(embodiment_type[1])
+ 
+-    save_dir = Path(f"eval_result/{task_name}/{policy_name}/{task_config}/{ckpt_setting}/{current_time}")
+-    save_dir.mkdir(parents=True, exist_ok=True)
++    save_dir = create_eval_result_directory(
++        task_name, policy_name, task_config, ckpt_setting, current_time
++    )
+ 
+     if args["eval_video_log"]:
+         video_save_dir = save_dir
+diff --git a/script/eval_result.py b/script/eval_result.py
+new file mode 100644
+index 0000000..a377f37
+--- /dev/null
++++ b/script/eval_result.py
+@@ -0,0 +1,22 @@
++"""Build RoboTwin result paths from checkpoint names."""
++from itertools import count
++from pathlib import Path
++
++
++def create_eval_result_directory(task_name, policy_name, task_config, ckpt_setting, timestamp):
++    checkpoint_name = Path(str(ckpt_setting)).name
++    if checkpoint_name in ("", ".."):
++        checkpoint_name = "checkpoint"
++
++    result_root = Path("eval_result", task_name, policy_name, task_config, checkpoint_name)
++    result_root.mkdir(parents=True, exist_ok=True)
++
++    # Claim a distinct directory if another evaluation used the same timestamp.
++    for index in count():
++        run_name = timestamp if index == 0 else f"{timestamp}_{index}"
++        result_dir = result_root / run_name
++        try:
++            result_dir.mkdir()
++        except FileExistsError:
++            continue
++        return result_dir

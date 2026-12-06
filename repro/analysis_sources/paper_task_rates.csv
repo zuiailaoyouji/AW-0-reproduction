@@ -1,0 +1,51 @@
+task,display_name,aw0_clean_percent,aw0_random_percent,hybrid_clean_percent,hybrid_random_percent,rollouts_per_setting,aw0_clean_successes
+adjust_bottle,Adjust Bottle,100.0,50.0,90.0,48.0,50,50
+beat_block_hammer,Beat Block Hammer,94.0,28.0,46.0,24.0,50,47
+blocks_ranking_rgb,Blocks Ranking RGB,96.0,32.0,94.0,82.0,50,48
+blocks_ranking_size,Blocks Ranking Size,56.0,0.0,64.0,50.0,50,28
+click_alarmclock,Click Alarmclock,96.0,56.0,100.0,62.0,50,48
+click_bell,Click Bell,96.0,18.0,100.0,72.0,50,48
+dump_bin_bigbin,Dump Bin Bigbin,98.0,20.0,78.0,14.0,50,49
+grab_roller,Grab Roller,100.0,32.0,92.0,50.0,50,50
+handover_block,Handover Block,82.0,0.0,4.0,0.0,50,41
+handover_mic,Handover Mic,98.0,12.0,34.0,2.0,50,49
+hanging_mug,Hanging Mug,30.0,0.0,2.0,0.0,50,15
+lift_pot,Lift Pot,90.0,4.0,66.0,0.0,50,45
+move_can_pot,Move Can Pot,76.0,6.0,82.0,52.0,50,38
+move_pillbottle_pad,Move Pillbottle Pad,92.0,6.0,96.0,6.0,50,46
+move_playingcard_away,Move Playingcard Away,100.0,46.0,86.0,30.0,50,50
+move_stapler_pad,Move Stapler Pad,38.0,0.0,26.0,2.0,50,19
+open_laptop,Open Laptop,84.0,38.0,72.0,48.0,50,42
+open_microwave,Open Microwave,20.0,4.0,46.0,24.0,50,10
+pick_diverse_bottles,Pick Diverse Bottles,76.0,36.0,74.0,32.0,50,38
+pick_dual_bottles,Pick Dual Bottles,80.0,28.0,96.0,28.0,50,40
+place_a2b_left,Place A2B Left,84.0,30.0,98.0,58.0,50,42
+place_a2b_right,Place A2B Right,80.0,26.0,96.0,80.0,50,40
+place_bread_basket,Place Bread Basket,92.0,20.0,80.0,6.0,50,46
+place_bread_skillet,Place Bread Skillet,90.0,14.0,24.0,2.0,50,45
+place_burger_fries,Place Burger Fries,94.0,20.0,66.0,22.0,50,47
+place_can_basket,Place Can Basket,70.0,8.0,26.0,8.0,50,35
+place_cans_plasticbox,Place Cans Plasticbox,98.0,12.0,80.0,34.0,50,49
+place_container_plate,Place Container Plate,94.0,26.0,86.0,22.0,50,47
+place_dual_shoes,Place Dual Shoes,64.0,12.0,2.0,2.0,50,32
+place_empty_cup,Place Empty Cup,98.0,16.0,96.0,14.0,50,49
+place_fan,Place Fan,70.0,4.0,16.0,10.0,50,35
+place_mouse_pad,Place Mouse Pad,64.0,0.0,18.0,4.0,50,32
+place_object_basket,Place Object Basket,84.0,14.0,50.0,4.0,50,42
+place_object_scale,Place Object Scale,70.0,18.0,88.0,50.0,50,35
+place_object_stand,Place Object Stand,92.0,26.0,62.0,56.0,50,46
+place_phone_stand,Place Phone Stand,90.0,22.0,82.0,54.0,50,45
+place_shoe,Place Shoe,78.0,22.0,60.0,30.0,50,39
+press_stapler,Press Stapler,86.0,8.0,100.0,68.0,50,43
+put_bottles_dustbin,Put Bottles Dustbin,86.0,12.0,14.0,0.0,50,43
+put_object_cabinet,Put Object Cabinet,56.0,6.0,66.0,0.0,50,28
+rotate_qrcode,Rotate QRcode,70.0,4.0,40.0,28.0,50,35
+scan_object,Scan Object,68.0,10.0,16.0,10.0,50,34
+shake_bottle_horizontally,Shake Bottle Horizontally,100.0,62.0,100.0,26.0,50,50
+shake_bottle,Shake Bottle,100.0,58.0,94.0,30.0,50,50
+stack_blocks_three,Stack Blocks Three,92.0,18.0,62.0,56.0,50,46
+stack_blocks_two,Stack Blocks Two,70.0,18.0,80.0,82.0,50,35
+stack_bowls_three,Stack Bowls Three,78.0,40.0,44.0,4.0,50,39
+stack_bowls_two,Stack Bowls Two,98.0,56.0,52.0,44.0,50,49
+stamp_seal,Stamp Seal,78.0,2.0,58.0,4.0,50,39
+turn_switch,Turn Switch,44.0,28.0,52.0,28.0,50,22

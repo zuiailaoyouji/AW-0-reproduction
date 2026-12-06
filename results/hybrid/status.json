@@ -1,0 +1,14 @@
+{
+  "mode": "hybrid",
+  "protocol": "demo_clean",
+  "status": "stopped",
+  "queue_updated": "2026-11-27T12:30:21+08:00",
+  "queue_reason": "Disk free space is below the recorded WAM reserve",
+  "asset_phase": "waiting_for_login",
+  "asset_phase_updated": "2026-12-06T12:51:26+08:00",
+  "required_asset": "facebook/sam3/sam3.pt",
+  "planned_tasks": 50,
+  "planned_episodes": 500,
+  "validated_tasks": 0,
+  "validated_episodes": 0
+}

@@ -1,0 +1,19 @@
+{
+  "deadline": "2026-11-18T09:10:00+08:00",
+  "task": "click_alarmclock",
+  "protocol": "demo_clean",
+  "gpu_index": 0,
+  "gpu_candidates": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "cpu_cores": [
+    0,
+    1,
+    2,
+    3
+  ]
+}

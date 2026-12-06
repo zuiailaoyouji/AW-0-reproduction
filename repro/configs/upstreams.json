@@ -1,0 +1,18 @@
+{
+  "repo": {
+    "url": "https://github.com/ZhuoyangLiu2005/agentic-wam.git",
+    "commit": "275818e5787d59012eba4c43504342f1201ad25b"
+  },
+  "RoboTwin": {
+    "url": "https://github.com/RoboTwin-Platform/RoboTwin.git",
+    "commit": "bf44be51cf5717a5595ce59447f2cf5263d2aa95"
+  },
+  "curobo": {
+    "url": "https://github.com/NVlabs/curobo.git",
+    "commit": "d64c4b005459db10c5dd867d8b30a87d5bda9bdb"
+  },
+  "pytorch3d": {
+    "url": "https://github.com/facebookresearch/pytorch3d.git",
+    "commit": "33824be3cbc87a7dd1db0f6a9a9de9ac81b2d0ba"
+  }
+}

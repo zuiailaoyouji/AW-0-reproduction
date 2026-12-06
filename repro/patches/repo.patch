@@ -1,0 +1,189 @@
+diff --git a/robotwin/deploy/deploy_policy.py b/robotwin/deploy/deploy_policy.py
+index dc67558..e8296d2 100644
+--- a/robotwin/deploy/deploy_policy.py
++++ b/robotwin/deploy/deploy_policy.py
+@@ -729,6 +729,11 @@ class AgenticWAMCosmosRobotWinPolicy:
+         self.code_cache = {}          # per-episode: regenerate code each episode
+ 
+ 
++if os.environ.get("WAM_PROFILE_FILE"):
++    from agenticwam.utils.wam_measure import instrument_policy
++    instrument_policy(AgenticWAMCosmosRobotWinPolicy)
++
++
+ # ── RoboTwin entrypoint contract ──────────────────────────────────────────────
+ def encode_obs(observation: Optional[Dict[str, Any]]) -> Optional[Dict[str, Any]]:
+     return observation
+diff --git a/src/agenticwam/utils/wam_measure.py b/src/agenticwam/utils/wam_measure.py
+new file mode 100644
+index 0000000..2921386
+--- /dev/null
++++ b/src/agenticwam/utils/wam_measure.py
+@@ -0,0 +1,167 @@
++"""Optional synchronized profiling for this machine's smoke test."""
++import atexit
++import copy
++import functools
++import json
++import os
++import time
++
++import numpy as np
++import torch
++
++
++def emit(kind, **values):
++    path = os.environ['WAM_PROFILE_FILE']
++    record = {'kind': kind, 'unix_time': time.time(), 'pid': os.getpid(), **values}
++    with open(path, 'a') as stream:
++        stream.write(json.dumps(record) + '\n')
++        stream.flush()
++
++
++def memory():
++    return {
++        'allocated_mib': torch.cuda.memory_allocated() / 2**20,
++        'reserved_mib': torch.cuda.memory_reserved() / 2**20,
++        'peak_allocated_mib': torch.cuda.max_memory_allocated() / 2**20,
++        'peak_reserved_mib': torch.cuda.max_memory_reserved() / 2**20,
++    }
++
++
++def instrument_policy(cls):
++    original_init = cls.__init__
++    original_chunk = cls._infer_action_chunk
++
++    @functools.wraps(original_init)
++    def initialize(self, *args, **kwargs):
++        started = time.perf_counter()
++        torch.cuda.synchronize()
++        torch.cuda.reset_peak_memory_stats()
++        original_init(self, *args, **kwargs)
++        torch.cuda.synchronize()
++        emit('model_initialization', wall_ms=(time.perf_counter() - started) * 1000,
++             dtype=str(next(self.model.parameters()).dtype), **memory())
++        self._measure_phase = 'rollout'
++        self._measure_capture = None
++        self._measure_index = 0
++        self._measure_completed_chunks = 0
++        self._measure_episode = None
++        self._measure_logged_episodes = 0
++        self._measure_cumulative_success = 0
++        self._measure_text_cached = None
++        encode = self.text.encode
++
++        @functools.wraps(encode)
++        def text_encode(prompt, *call_args, **call_kwargs):
++            self._measure_text_cached = prompt in self.text._cache
++            return encode(prompt, *call_args, **call_kwargs)
++
++        self.text.encode = text_encode
++        for method in ['infer_action_trimodal', 'infer_action']:
++            original = getattr(self.model, method, None)
++            if original is None:
++                continue
++
++            def core(*call_args, _original=original, _method=method, **call_kwargs):
++                torch.cuda.synchronize()
++                begin = time.perf_counter()
++                output = _original(*call_args, **call_kwargs)
++                torch.cuda.synchronize()
++                emit('model_forward', phase=self._measure_phase, index=self._measure_index,
++                     episode=(self._measure_episode or {}).get('episode'),
++                     policy_episode=int(self.episode_count), replan_step=int(self.step_count),
++                     method=_method, wall_ms=(time.perf_counter() - begin) * 1000)
++                return output
++
++            setattr(self.model, method, core)
++
++        def post_episode_benchmark():
++            if self._measure_capture is None or not self._measure_completed_chunks:
++                return
++            repeats = int(os.environ.get('WAM_POST_BENCH', '10'))
++            if repeats <= 0:
++                return
++            observation, instruction = self._measure_capture
++            emit('benchmark_start', warmup=3, measured=repeats,
++                 note='Repeated first real simulator observation after the rollout; no further robot actions')
++            original_video_log_dir = self.video_log_dir
++            self.video_log_dir = None
++            try:
++                for i in range(repeats + 3):
++                    self._measure_phase = 'benchmark_warmup' if i < 3 else 'benchmark_measured'
++                    self._infer_action_chunk(observation, instruction)
++                emit('benchmark_finished', measured=repeats)
++            except Exception as exc:
++                emit('benchmark_error', error=repr(exc))
++            finally:
++                self.video_log_dir = original_video_log_dir
++
++        atexit.register(post_episode_benchmark)
++
++    @functools.wraps(original_chunk)
++    def chunk(self, observation, instruction):
++        if self._measure_capture is None:
++            self._measure_capture = (copy.deepcopy(observation), instruction)
++        self._measure_index += 1
++        torch.cuda.synchronize()
++        torch.cuda.reset_peak_memory_stats()
++        begin = time.perf_counter()
++        try:
++            result = original_chunk(self, observation, instruction)
++            torch.cuda.synchronize()
++            elapsed = (time.perf_counter() - begin) * 1000
++            self._measure_completed_chunks += 1
++            emit('policy_chunk', phase=self._measure_phase, index=self._measure_index,
++                 episode=(self._measure_episode or {}).get('episode'),
++                 policy_episode=int(self.episode_count), replan_step=int(self.step_count),
++                 text_cache_hit=self._measure_text_cached,
++                 wall_ms=elapsed, generated_actions=len(result), replan_steps=self.replan_steps,
++                 action_shape=list(result.shape), actions_finite=bool(np.isfinite(result).all()),
++                 **memory())
++            return result
++        except Exception as exc:
++            emit('inference_error', phase=self._measure_phase, index=self._measure_index,
++                 error=repr(exc), **memory())
++            raise
++
++    cls.__init__ = initialize
++    cls._infer_action_chunk = chunk
++
++    original_step = cls.step
++    original_flush = cls._flush_episode_results
++
++    @functools.wraps(original_step)
++    def step(self, task_env, observation):
++        episode = int(getattr(task_env, 'test_num', 0))
++        if self._measure_episode is None or self._measure_episode['episode'] != episode:
++            self._measure_episode = {'episode': episode, 'started': time.perf_counter(),
++                                     'last_step_end': None}
++            emit('episode_started', episode=episode, policy_episode=int(self.episode_count))
++        try:
++            return original_step(self, task_env, observation)
++        finally:
++            self._measure_episode['last_step_end'] = time.perf_counter()
++
++    @functools.wraps(original_flush)
++    def flush(self):
++        original_flush(self)
++        env = self._ep_env
++        if env is None:
++            return
++        done = int(getattr(env, 'test_num', 0))
++        successes = int(getattr(env, 'suc', 0))
++        if done <= self._measure_logged_episodes:
++            return
++        current = self._measure_episode
++        one = done == self._measure_logged_episodes + 1
++        elapsed = None
++        if one and current is not None and current['episode'] == done - 1 and current['last_step_end'] is not None:
++            elapsed = (current['last_step_end'] - current['started']) * 1000
++        emit('episode_finished', episode=done - 1,
++             success=bool(successes - self._measure_cumulative_success) if one else None,
++             cumulative_success=successes, cumulative_total=done,
++             policy_rollout_wall_ms=elapsed, action_steps=int(self.step_count))
++        self._measure_logged_episodes = done
++        self._measure_cumulative_success = successes
++
++    cls.step = step
++    cls._flush_episode_results = flush

@@ -1,0 +1,60 @@
+{
+  "status": "completed",
+  "completed_at": "2026-11-18T01:12:43.370692+08:00",
+  "return_code": 0,
+  "task": "click_alarmclock",
+  "protocol": "demo_clean",
+  "episodes": 1,
+  "mode": "wam",
+  "dtype": "bf16",
+  "text_encoder_offload": true,
+  "num_inference_steps": 20,
+  "code_tokens": 128,
+  "action_horizon": 32,
+  "replan_steps": 24,
+  "warmup_repeats": 3,
+  "gpu": {
+    "memory_total_mib": 40960.0
+  },
+  "wall_seconds_including_load_and_benchmark": 346.86021155677736,
+  "gpu_peak_used_mib_sampled_100ms": 32833.8125,
+  "driver_reserved_mib": 517.625,
+  "gpu_peak_including_driver_reserved_mib_sampled_100ms": 33351.4375,
+  "torch_peak_allocated_mib": 28788.5830078125,
+  "torch_peak_reserved_mib": 28964.0,
+  "benchmark_torch_peak_allocated_mib": 13451.87060546875,
+  "model_initialization_ms": 140999.224787578,
+  "policy_end_to_end": {
+    "samples": 10,
+    "mean_ms": 3234.94113329798,
+    "median_ms": 3231.180221773684,
+    "p95_ms": 3302.155212406069,
+    "minimum_ms": 3177.699938416481,
+    "maximum_ms": 3304.2615335434675
+  },
+  "model_forward": {
+    "samples": 10,
+    "mean_ms": 3226.656448096037,
+    "median_ms": 3226.919420994818,
+    "p95_ms": 3286.428179498762,
+    "minimum_ms": 3172.683771699667,
+    "maximum_ms": 3300.095098093152
+  },
+  "first_rollout_chunk_ms": 18900.27711354196,
+  "measurement_notes": [
+    "GPU synchronization brackets every timed call.",
+    "Repeated observations come from the actual simulator rollout.",
+    "The first rollout chunk also includes cold text encoding and diagnostic future-video decoding.",
+    "One episode measures pipeline readiness, not a benchmark success rate.",
+    "The device peak is sampled through NVML every 100 ms; allocator peaks are measured per call.",
+    "Steady measurements use a cached instruction and repeat the first real simulator observation; diagnostic future-video decoding and MP4 writing are disabled during these repeats.",
+    "Each round generates 32 action steps and the rollout executes up to 24 before replanning. Derived steps/s excludes simulation execution and is not an observed control rate.",
+    "The NVML polling target is 100 ms; actual median interval is 100.832 ms and maximum is 837.198 ms. Sampled peaks can miss shorter transients.",
+    "Other GPU compute PID lists match before and after this run; this does not quantify shared CPU, disk, or PCIe performance interference."
+  ],
+  "replans_per_second": 0.309124635903502,
+  "executed_action_steps_per_second": 7.418991261684047,
+  "successful_episodes": 1,
+  "metrics_file": "metrics.jsonl",
+  "gpu_samples_file": "gpu_samples.csv"
+}

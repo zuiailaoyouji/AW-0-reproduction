@@ -1,0 +1,13 @@
+diff --git a/setup.py b/setup.py
+index 393d489..ffdc40c 100644
+--- a/setup.py
++++ b/setup.py
+@@ -26,7 +26,7 @@ from torch.utils.cpp_extension import BuildExtension, CUDAExtension
+ 
+ extra_cuda_args = {
+     "nvcc": [
+-        "--threads=8",
++        "--threads=2",
+         "-O3",
+         "--ftz=true",
+         "--fmad=true",

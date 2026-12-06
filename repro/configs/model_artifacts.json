@@ -1,0 +1,228 @@
+{
+  "miniFranka/agentic-wam-posttrain-robotwin-suit": {
+    "kind": "model",
+    "revision": "44a731bd6f0d017843ca28e7556dc3b2f0693677",
+    "files": [
+      {
+        "rfilename": "README.md",
+        "size": 2278
+      },
+      {
+        "rfilename": "dataset_stats.json",
+        "size": 88715
+      },
+      {
+        "rfilename": "manifest.json",
+        "size": 3287
+      },
+      {
+        "rfilename": "task_skill_prompt.json",
+        "size": 36499
+      },
+      {
+        "rfilename": "wam.pt",
+        "size": 9959529581,
+        "lfs": {
+          "sha256": "9e32a2d751888d3d47ab6e4bae832fe7e3823f28db059ec1d2f705c9443ad9be"
+        }
+      },
+      {
+        "rfilename": "wam.yaml",
+        "size": 475
+      }
+    ]
+  },
+  "Wan-AI/Wan2.2-TI2V-5B": {
+    "kind": "model",
+    "revision": "921dbaf3f1674a56f47e83fb80a34bac8a8f203e",
+    "files": [
+      {
+        "rfilename": "Wan2.2_VAE.pth",
+        "size": 2818839170,
+        "lfs": {
+          "sha256": "20eb789667fa5e60e7516bf509512f6cb61f01b0aa0695eadaea930c13892b36"
+        }
+      }
+    ]
+  },
+  "JetLM/SDAR-1.7B-Chat": {
+    "kind": "model",
+    "revision": "14fcc4b796f05b9a11aa565b2353199af757d079",
+    "files": [
+      {
+        "rfilename": "added_tokens.json",
+        "size": 727
+      },
+      {
+        "rfilename": "chat_template.jinja",
+        "size": 4116
+      },
+      {
+        "rfilename": "config.json",
+        "size": 932
+      },
+      {
+        "rfilename": "generation_config.json",
+        "size": 239
+      },
+      {
+        "rfilename": "merges.txt",
+        "size": 1671853
+      },
+      {
+        "rfilename": "model.safetensors",
+        "size": 4063515640,
+        "lfs": {
+          "sha256": "1737775176591d7c7f39b884b98d620d87646f8220b9b6b39431b6f6467e3e0f"
+        }
+      },
+      {
+        "rfilename": "special_tokens_map.json",
+        "size": 630
+      },
+      {
+        "rfilename": "tokenizer.json",
+        "size": 7031645
+      },
+      {
+        "rfilename": "tokenizer_config.json",
+        "size": 10005
+      },
+      {
+        "rfilename": "vocab.json",
+        "size": 2776833
+      }
+    ]
+  },
+  "Qwen/Qwen3-VL-2B-Instruct": {
+    "kind": "model",
+    "revision": "89644892e4d85e24eaac8bacfd4f463576704203",
+    "files": [
+      {
+        "rfilename": "chat_template.json",
+        "size": 5502
+      },
+      {
+        "rfilename": "config.json",
+        "size": 1505
+      },
+      {
+        "rfilename": "generation_config.json",
+        "size": 269
+      },
+      {
+        "rfilename": "merges.txt",
+        "size": 1671839
+      },
+      {
+        "rfilename": "model.safetensors",
+        "size": 4255140312,
+        "lfs": {
+          "sha256": "7de1838c87a5349b016c26a1c3f7d2bc400a3d485f95ef39a7059ffd734977a0"
+        }
+      },
+      {
+        "rfilename": "preprocessor_config.json",
+        "size": 390
+      },
+      {
+        "rfilename": "tokenizer.json",
+        "size": 7032403
+      },
+      {
+        "rfilename": "tokenizer_config.json",
+        "size": 10868
+      },
+      {
+        "rfilename": "video_preprocessor_config.json",
+        "size": 385
+      },
+      {
+        "rfilename": "vocab.json",
+        "size": 2776833
+      }
+    ]
+  },
+  "nvidia/Cosmos-Reason1-7B": {
+    "kind": "model",
+    "revision": "375e24000b24baed78f4618d3dd779e47cd96323",
+    "files": [
+      {
+        "rfilename": "chat_template.json",
+        "size": 1050
+      },
+      {
+        "rfilename": "config.json",
+        "size": 1374
+      },
+      {
+        "rfilename": "generation_config.json",
+        "size": 217
+      },
+      {
+        "rfilename": "model-00001-of-00004.safetensors",
+        "size": 4968243304,
+        "lfs": {
+          "sha256": "c28404126221997ae8eb70a23b919c96174d42e35ae1d537e0c95093d50b359a"
+        }
+      },
+      {
+        "rfilename": "model-00002-of-00004.safetensors",
+        "size": 4991495816,
+        "lfs": {
+          "sha256": "f281081864c10992d3e03874c79d526c84407e049d713747f19eb9c79cd16db3"
+        }
+      },
+      {
+        "rfilename": "model-00003-of-00004.safetensors",
+        "size": 4932751040,
+        "lfs": {
+          "sha256": "3bb3a62a8d0e83c6283388ddea99395b221f908f9181b8edd0f7f91d02260ebe"
+        }
+      },
+      {
+        "rfilename": "model-00004-of-00004.safetensors",
+        "size": 1691924384,
+        "lfs": {
+          "sha256": "91bacbe1ad798e16daa05023b4e4bec70b53c8cd7d757db86c5bc76c4e0bbf15"
+        }
+      },
+      {
+        "rfilename": "model.safetensors.index.json",
+        "size": 57618
+      },
+      {
+        "rfilename": "preprocessor_config.json",
+        "size": 350
+      },
+      {
+        "rfilename": "tokenizer.json",
+        "size": 7031645
+      },
+      {
+        "rfilename": "tokenizer_config.json",
+        "size": 5702
+      }
+    ]
+  },
+  "TianxingChen/RoboTwin2.0": {
+    "kind": "dataset",
+    "revision": "3dc3b798668feb99ac61cc9086d84cbcc3d79186",
+    "files": [
+      {
+        "rfilename": "embodiments.zip",
+        "size": 219847741,
+        "lfs": {
+          "sha256": "85ffeff55a5066def5931224a85cfa3f8abaa1fbf779bd17789a7fb3f85bc789"
+        }
+      },
+      {
+        "rfilename": "objects.zip",
+        "size": 3737778549,
+        "lfs": {
+          "sha256": "6aa56b3cf1e1064f7c809308144da36b00815f8b137fef2d7e4de856f8becf27"
+        }
+      }
+    ]
+  }
+}
